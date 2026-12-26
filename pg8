@@ -1,0 +1,128 @@
+<?php
+$file = "counter.txt";
+
+if (!file_exists($file))
+    file_put_contents($file, 0);
+
+$count = file_get_contents($file);
+$count++;
+
+file_put_contents($file, $count);
+?>
+
+<html>
+<head>
+<title>Visitor Counter</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: #eee;
+}
+.container {
+    background: white;
+    padding: 20px;
+    margin: 100px auto;
+    width: 60%;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Welcome to Our Website</h1>
+<p>You are visitor number:
+<b><?php echo $count; ?></b></p>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+8bbbbbbbbbbbbbbbb
+
+<?php
+$conn = new mysqli("localhost", "root", "", "students");
+
+$result = $conn->query("SELECT * FROM students");
+
+$students = [];
+
+while ($row = $result->fetch_assoc()) {
+    $students[] = $row;
+}
+
+// Selection Sort
+$n = count($students);
+
+for ($i = 0; $i < $n; $i++) {
+    $min = $i;
+
+    for ($j = $i + 1; $j < $n; $j++) {
+        if (strcmp($students[$j]['name'],
+                   $students[$min]['name']) < 0) {
+            $min = $j;
+        }
+    }
+
+    $temp = $students[$i];
+    $students[$i] = $students[$min];
+    $students[$min] = $temp;
+}
+?>
+
+<html>
+<head>
+<title>Sorted Students</title>
+<style>
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+}
+th {
+    background: lightblue;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Sorted Student Records by Name</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>USN</th>
+<th>Branch</th>
+<th>Email</th>
+<th>Address</th>
+</tr>
+
+<?php foreach ($students as $s) { ?>
+<tr>
+<td><?= $s['id'] ?></td>
+<td><?= $s['name'] ?></td>
+<td><?= $s['usn'] ?></td>
+<td><?= $s['branch'] ?></td>
+<td><?= $s['email'] ?></td>
+<td><?= $s['address'] ?></td>
+</tr>
+<?php } ?>
+
+</table>
+</body>
+</html>
